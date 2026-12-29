@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitar Presupuesto - Ventanet</title>
+  
+  <link th:href="@{/css/dashboard.css}" rel="stylesheet">
+  <link th:href="@{/css/main.css}" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <!-- favicon -->
+  <link rel="icon" type="image/jpeg" th:href="@{/img/favicon2.png}">
+</head>
+
+<body>
+
+  <nav class="navbar d-md-none px-3" style="box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+    <span class="navbar-title">Ventanet</span>
+    <button class="hamburger btn me-2" id="menuBtn">&#9776;</button>
+    <div class="dropdown" id="dropdownMenu"
+      style="display:none;position:absolute;top:56px;left:0;width:100%;z-index:1200;">
+      <div class="desplegable shadow p-2">
+        <a class="dropdown-item active" th:href="@{/}">Inicio</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sidebar" id="sidebar">
+    <a th:href="@{/}" class="noStyleLinks" ><h2>Ventanet</h2></a>
+    <ul>
+      <li class="active"><i class="bi bi-card-list"></i>Presupuesto</li>
+      <li><a th:href="@{/cliente/dashboard}" class="noStyleLinks"><i class="bi bi-house"></i>Dashboard</a></li>
+    </ul>
+  </div>
+
+  <!-- SELECCION DE ATRIBUTOS -->
+  <div class="main" id="mainContent">
+    <div class="container my-5">
+    <h2 class="text-center mb-4">Solicitud de Presupuesto</h2>
+
+    <form id="formPresupuesto" onsubmit="return enviarSolicitud(event)" class="row g-4">
+
+      <div class="col-md-4">
+          <label for="provincia" class="form-label">Provincias</label>
+          <select class="form-select" id="provincia" name="provincia">
+            <option value="">Seleccione...</option>
+            <th:block th:each="pv : ${provincias}">
+              <option th:value="${pv.id_provincia}" th:text="${pv.nombre}"></option>
+            </th:block>
+          </select>
+        </div>
+
+
+        <div class="col-md-4">
+          <label for="localidad" class="form-label">Localidad</label>
+          <select class="form-select" id="localidad" name="localidad">
+            <option value="">Seleccione...</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label for="partido" class="form-label">Partido</label>
+          <select class="form-select" id="partido" name="partido">
+            <option value="">Seleccione...</option>
+          </select>
+        </div>
+
+
+      <div class="col-md-6">
+          <label for="tipoProducto" class="form-label">Tipo de producto</label>
+          <select class="form-select" id="tipoProducto" name="tipoProducto">
+            <option value="">Seleccione...</option>
+            <th:block th:each="tp : ${tiposProducto}">
+              <option th:value="${tp.id}" th:text="${tp.nombre}"></option>
+            </th:block>
+          </select>
+        </div>
+
+      <!-- 1. Tipo de ventana -->
+      <div class="col-md-6">
+        <label for="tipoVentana" class="form-label">Tipo de ventana</label>
+        <select class="form-select" id="tipoVentana">
+          <option value="">Seleccione...</option>
+          <option value="1">Corrediza</option>
+          <option value="2">Oscilobatiente</option>
+          <option value="3">Paño fijo</option>
+          <option value="4">Abatible</option>
+          <option value="5">Plegable</option>
+        </select>
+      </div>     
+      <div class="col-md-6">
+          <label for="ancho" class="form-label">Ancho (m)</label>
+          <select class="form-select" id="ancho" name="ancho">
+            <option value="">Seleccione...</option>
+            <th:block th:each="a : ${anchos}">
+              <option th:value="${a.id}" th:text="${a.nombre}"></option>
+            </th:block>
+          </select>
+        </div>
+      <div class="col-md-6">
+          <label for="alto" class="form-label">Alto (m)</label>
+          <select class="form-select" id="alto" name="alto">
+            <option value="">Seleccione...</option>
+            <th:block th:each="h : ${altos}">
+              <option th:value="${h.id}" th:text="${h.nombre}"></option>
+            </th:block>
+          </select>
+        </div>
+      <!-- 3. Material -->
+      <div class="col-md-6">
+          <label for="material" class="form-label">Material de perfil</label>
+          <select class="form-select" id="material">
+            <option value="">Seleccione...</option>
+            <th:block th:each="h : ${materiales}">
+              <option th:value="${h.id}" th:text="${h.nombre}"></option>
+            </th:block>
+          </select>
+        </div>
+      <!-- 4. Vidrio -->
+      <div class="col-md-6">
+        <label for="vidrio" class="form-label">Tipo de vidrio</label>
+        <select class="form-select" id="vidrio">
+          <option value="">Seleccione...</option>
+              <option value="1">Simple</option>
+              <option value="2">Doble</option>
+              <option value="3">Laminado</option>
+              <option value="4">Templado</option>
+        </select>
+      </div>
+      <!-- 5. Color -->
+      <div class="col-md-6">
+          <label for="color" class="form-label">Color</label>
+          <select class="form-select" id="color">
+            <option value="">Seleccione...</option>
+            <th:block th:each="h : ${colores}">
+              <option th:value="${h.id}" th:text="${h.nombre}"></option>
+            </th:block>
+          </select>
+        </div>
+      <!-- 6. Opciones extra -->
+      <div class="col-md-6 d-flex flex-column">
+        <label class="form-label">Opciones adicionales</label>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="premarco">
+          <label class="form-check-label" for="premarco">Con premarco</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="barrotillos">
+          <label class="form-check-label" for="barrotillos">Con barrotillos</label>
+        </div>
+      </div>     
+      <div class="col-12 text-center mt-4">
+        <button type="submit" class="btn btn-primary px-5 py-2">Solicitar presupuesto</button>
+      </div>
+      <div>
+        <div class="col-md-9">          
+          <div id="contenedorProductos" class="row mt-4 justify-content-center text-center">
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  </div>
+  
+
+  <!-- FOOTER -->
+  <footer class="site-footer py-5">
+    <div class="container">
+      <div class="row text-center text-md-start">
+
+        <!-- Columna Izquierda: Redes sociales -->
+        <div class="col-md-4">
+          <p class="mb-1">2025 © Ventanet</p>
+          <p class="mb-1">
+            <a href="mailto:info@ventanet.com.ar" class="footer-link">info@ventanet.com.ar</a><br>
+            <a href="tel:+5491112345678" class="footer-link">+54 9 11 1234-5678</a>
+          </p>
+        </div>
+
+        <!-- Columna Medio: Navegación -->
+        <div class="col-md-4 mb-4 mb-md-0">
+          <ul class="list-unstyled">
+            <li><a href="#productos" class="footer-link">Productos</a></li>
+            <li><a href="login.html" class="footer-link">Ingreso</a></li>
+            <li><a href="nuevo-usuario.html" class="footer-link">Registro</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna Derecha: Datos Empresa -->
+        <div class="col-md-4 mb-4 mb-md-0">
+          <h5 class="mb-3">Seguinos en:</h5>
+          <div class="d-flex justify-content-center justify-content-md-start gap-3">
+            <a href="https://facebook.com"><img th:src="@{/img/rrss1.png}" alt="Facebook" width="30"></a>
+            <a href="https://instagram.com"><img th:src="@{/img/rrss2.png}" alt="Instagram" width="30"></a>
+            <a href="https://linkedin.com"><img th:src="@{/img/rrss3.png}" alt="Linkedin" width="30"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script th:src="@{/js/presupuesto.js}"></script>
+</body>
+
+</html>
